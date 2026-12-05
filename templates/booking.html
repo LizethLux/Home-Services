@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Service</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Home Services</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Book a Service</h2>
+
+        <form method="POST">
+            <label>Select Date and Time:</label>
+            <input type="datetime-local" name="service_date" required>
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+    </div>
+
+</body>
+</html>

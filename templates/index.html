@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang ="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title> Home Services</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    </head>
+    <body>
+
+        <nav> 
+            <div class="logo">Home Services</div>
+
+            <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+
+            {% if session.get("user_id") %}
+            <span>Welcome, {{ session.get("first_name") }}!</span>
+            <a href="/logout">Logout</a>
+            {% else %}
+
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a> 
+            {% endif %}
+            </div>
+        </nav>
+
+
+        <header>
+            <h1> Welcome to Our Home Services</h1>
+            <p> Find reputable home service providers.</p>
+        </header>
+
+        <div class="container" id="services">
+         <h2>Available Services</h2>
+
+
+        <div class="services">
+            <a href="/services/plumbing" class="service">
+                <h3>Plumbing</h3>
+                <p>Professional plumbing services for all your home needs.</p>
+            </a>
+            <a href="/services/electrical" class="service">
+                <h3>Electrical</h3>
+                <p>Reliable electrical work and maintenance.</p>
+            </a>
+            <a href="/services/cleaning" class="service">
+                <h3>Cleaning</h3>
+                <p>Professional cleaning services for your home.</p>
+            </a>
+            <a href="/services/landscaping" class="service">
+                <h3>Landscaping</h3>
+                <p>Meticulous garden design and maintenance.</p>
+            </a>
+        </div>
+</body>
+</html>
+

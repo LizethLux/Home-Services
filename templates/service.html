@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ service_name }} Services</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    </head>
+    <body>
+        <nav> 
+            <div class="logo">Home Services</div>
+
+            <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#services">Services</a>
+             {% if session.get("user_id") %}
+             <span>Welcome, {{ session.get("first_name") }}!</span>
+             <a href="/logout">Logout</a>
+             {% else %}
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a> 
+            {% endif %}
+            </div>
+        </nav>
+
+        <header>
+            <h1>{{ service_name|capitalize }} Services</h1>
+            <p>Find reputable {{ service_name|capitalize }} service providers.</p>
+        </header>
+
+        <div class="container" id="services">
+         <h2>Available {{ service_name|capitalize }} Services</h2>
+
+        <div class="services">
+            {% for provider in providers %}
+                <div class="service">
+                    <h3>{{ provider.name }}</h3>
+                    <p>{{ provider.description }}</p>
+                    <p>Service Area: {{ provider.service_area }}</p>
+                    <p>Price: ${{ "%.2f"|format(provider.price) }}</p>
+                    {% if session.get("user_id") %}
+                    <a href="/book/{{ provider.service_id }}">Book Now</a>
+                    {% else %}
+                    <a href="/login">Login to Book</a>
+                    {% endif %}
+                </div>       
+                {% endfor %}
+            </div>
+        </div>
+
+    </body>
+</html>
