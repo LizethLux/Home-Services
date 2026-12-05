@@ -1,7 +1,7 @@
 
 USE HomeServices;
 
--- Sample users
+
 INSERT INTO users (first_name, last_name, email, phone, password)
 VALUES
 ('Joe', 'Smith', 'joe@example.com', '555-1111', 'sample'),
@@ -9,7 +9,7 @@ VALUES
 ('Mike', 'Williams', 'mike@example.com', '555-3333', 'sample'),
 ('Alex', 'Brown', 'alex@example.com', '555-4444', 'sample');
 
--- Sample service providers
+
 INSERT INTO service_provider
 (user_id, business_name, Bio, service_area)
 VALUES
@@ -18,7 +18,7 @@ VALUES
 (3, 'Mike Plumbing', 'Home plumbing and repair services', 'Mission'),
 (4, 'Alex Electrical Services', 'Electrical repairs and maintenance', 'McAllen');
 
--- Sample services
+
 INSERT INTO service
 (provider_id, service_name, description, price)
 VALUES
